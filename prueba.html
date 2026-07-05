@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Prueba de formulario</title>
+</head>
+<body>
+  <h2>Prueba de envío a Google Sheets</h2>
+
+  <form id="formulario">
+    <p>
+      <label>Nombre completo</label><br>
+      <input id="nombre" type="text" required>
+    </p>
+
+    <p>
+      <label>DNI</label><br>
+      <input id="dni" type="text" required>
+    </p>
+
+    <p>
+      <label>Celular</label><br>
+      <input id="celular" type="text">
+    </p>
+
+    <p>
+      <label>Cargo</label><br>
+      <input id="cargo" type="text">
+    </p>
+
+    <button type="submit">Enviar</button>
+  </form>
+
+  <p id="mensaje"></p>
+
+  <script>
+    const URL_SCRIPT =
+      "https://script.google.com/macros/s/AKfycbwN-CG_6nqmlH4qSeL9kOOp9lnWY9pkIvwUJn4LZHzgcIKIJFgO-bsEQ_u5JmnlVdSVpw/exec";
+
+    document.getElementById("formulario").addEventListener("submit", async function (evento) {
+      evento.preventDefault();
+
+      const datos = {
+        nombre: document.getElementById("nombre").value,
+        dni: document.getElementById("dni").value,
+        celular: document.getElementById("celular").value,
+        cargo: document.getElementById("cargo").value
+      };
+
+      document.getElementById("mensaje").textContent = "Enviando...";
+
+      try {
+        await fetch(URL_SCRIPT, {
+          method: "POST",
+          mode: "no-cors",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+          },
+          body: JSON.stringify(datos)
+        });
+
+        document.getElementById("mensaje").textContent =
+          "Enviado. Revisa la hoja Respuestas.";
+        this.reset();
+      } catch (error) {
+        document.getElementById("mensaje").textContent =
+          "No se pudo enviar. Revisa tu conexión.";
+      }
+    });
+  </script>
+</body>
+</html>
